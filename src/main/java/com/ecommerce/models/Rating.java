@@ -10,10 +10,10 @@ import lombok.Setter;
 import lombok.NoArgsConstructor;
 
 @Entity
-@Table(name = "ratings")
 @Getter
 @Setter
 @NoArgsConstructor
+@Table(name = "ratings")
 public class Rating {
 
     @Id

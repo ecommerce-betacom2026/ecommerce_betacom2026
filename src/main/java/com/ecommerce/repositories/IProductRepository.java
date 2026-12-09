@@ -1,5 +1,9 @@
 package com.ecommerce.repositories;
 
-public interface IProductRepository {
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import com.ecommerce.models.Product;
+
+public interface IProductRepository extends JpaRepository<Product, Integer>{
 
 }
