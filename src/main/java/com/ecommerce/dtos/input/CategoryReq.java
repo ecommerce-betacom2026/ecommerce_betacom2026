@@ -1,7 +1,5 @@
 package com.ecommerce.dtos.input;
 
-import com.betacom.jpa.dto.input.ValidationGroup;
-
 import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
 import lombok.Setter;
