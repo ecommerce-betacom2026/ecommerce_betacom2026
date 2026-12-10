@@ -1,5 +1,7 @@
 package com.ecommerce.models;
 
+import java.math.BigDecimal;
+
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -24,5 +26,5 @@ public class Payment {
     private String status = "pending";
 
     @Column(nullable = false)
-    private Integer amount;
+    private BigDecimal amount;
 }
