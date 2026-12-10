@@ -14,18 +14,14 @@ import lombok.ToString;
 @Getter
 @Setter
 @NoArgsConstructor
-@Builder
 @AllArgsConstructor
+@Builder
 @ToString
 public class UserDTO {
 	
 	private Integer id;
-	
 	private String userName;
-	
 	private String email;
-	
 	private Roles role;
-	
 	private LocalDate birthDate;
 }

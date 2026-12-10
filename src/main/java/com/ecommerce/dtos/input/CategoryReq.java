@@ -10,9 +10,9 @@ import lombok.ToString;
 @ToString
 public class CategoryReq {
 
-	@NotNull(groups = {ValidationGroup.Update.class , ValidationGroup.Create.class} , message = "categoria-no-id" )
+	@NotNull(groups = ValidationGroup.Update.class , message = "categoria-no-id" )
 	private Integer id;
 	
-	@NotNull(groups = ValidationGroup.Create.class , message = "manca-nome" )	
+	@NotNull(groups = {ValidationGroup.Create.class , ValidationGroup.Update.class} , message = "manca-nome" )	
 	private String nome;
 }

@@ -1,5 +1,6 @@
 package com.ecommerce.dtos.output;
 
+import java.math.BigDecimal;
 
 import com.ecommerce.models.Cart;
 import com.ecommerce.models.Product;
@@ -14,15 +15,14 @@ import lombok.ToString;
 @Getter
 @Setter
 @NoArgsConstructor
-@Builder
 @AllArgsConstructor
+@Builder
 @ToString
-
 public class CartItemDTO {
 	
     private Integer id;
     private Integer quantity;
     private Cart cart;
     private Product product;
-
+    private BigDecimal subtotal;
 }

@@ -1,5 +1,6 @@
 package com.ecommerce.models;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -25,7 +26,7 @@ public class Product {
     private String description;
 
     @Column(nullable = false)
-    private Integer price;
+    private BigDecimal price;
 
     @Column(name = "product_stock", nullable = false)
     private Integer productStock = 0;

@@ -1,5 +1,6 @@
 package com.ecommerce.models;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -31,7 +32,7 @@ public class Order {
     private String address;
 
     @Column(nullable = false)
-    private Integer total;
+    private BigDecimal total;
 
     @Column(name = "created_at", nullable = false)
     private LocalDateTime createdAt;
