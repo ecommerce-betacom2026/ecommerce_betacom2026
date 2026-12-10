@@ -1,19 +1,18 @@
 package com.ecommerce.dtos.input;
 
-import com.ecommerce.dtos.input.ValidationGroup.Create;
+import java.math.BigDecimal;
 
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import lombok.Getter;
-import lombok.NoArgsConstructor;
 import lombok.Setter;
+import lombok.ToString;
 
-@Getter
 @Setter
-@NoArgsConstructor
-
+@Getter
+@ToString
 public class ProductReq {
 	
 	@NotBlank(groups = {ValidationGroup.Create.class, ValidationGroup.Update.class}, message = "Il campo nome è obbligatorio")
@@ -25,12 +24,12 @@ public class ProductReq {
 	
 	@NotNull(groups = {ValidationGroup.Create.class, ValidationGroup.Update.class}, message = "Il campo prezzo non puo' essere null")
 	@Min(value = 0, groups = {ValidationGroup.Create.class, ValidationGroup.Update.class})
-	private Integer price;
+	private BigDecimal price;
 	
 	@NotNull(groups = {ValidationGroup.Create.class, ValidationGroup.Update.class}, message = "Lo stock non puo' essere vuoto")
 	@Min(value = 0, groups = {ValidationGroup.Create.class, ValidationGroup.Update.class})
 	private Integer productStock;
 	
 	@NotNull(groups = {ValidationGroup.Create.class, ValidationGroup.Update.class}, message = "Il campo categoryId non puo' essere vuoto")
-	private Integer categoryId;
+	private Integer categoryID;
 }

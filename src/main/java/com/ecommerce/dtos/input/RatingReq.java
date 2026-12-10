@@ -5,16 +5,16 @@ import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import lombok.Getter;
-import lombok.NoArgsConstructor;
 import lombok.Setter;
+import lombok.ToString;
 
-@Getter
 @Setter
-@NoArgsConstructor
+@Getter
+@ToString
 public class RatingReq {
 	
 	@NotNull(groups = {ValidationGroup.Create.class}, message = "Il campo productId è obbligatorio")
-	private Integer productId;
+	private Integer productID;
 	
 	@NotNull(groups = {ValidationGroup.Create.class, ValidationGroup.Update.class}, message = "Inserisci la tua valutazione")
 	@Min(value = 1, groups = {ValidationGroup.Create.class, ValidationGroup.Update.class})

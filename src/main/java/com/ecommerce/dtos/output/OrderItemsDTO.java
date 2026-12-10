@@ -1,6 +1,6 @@
 package com.ecommerce.dtos.output;
 
-import com.ecommerce.models.Order;
+import java.math.BigDecimal;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -11,15 +11,14 @@ import lombok.ToString;
 
 @Getter
 @Setter
-@Builder
 @NoArgsConstructor
 @AllArgsConstructor
+@Builder
 @ToString
-public class paymentDTO {
-	
-	private Integer id;
-    private Order order;
-    private String status;
-    private Integer amount;
+public class OrderItemsDTO {
 
+    private Integer id;
+    private Integer quantity;
+    private Integer unitPrice;
+    private BigDecimal subtotal;
 }

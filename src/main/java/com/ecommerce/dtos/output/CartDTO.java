@@ -1,10 +1,10 @@
 package com.ecommerce.dtos.output;
 
-import java.time.LocalDate;
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.List;
 
-import com.ecommerce.enums.Roles;
-import com.ecommerce.models.User;
+import com.ecommerce.models.CartItem;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -16,15 +16,15 @@ import lombok.ToString;
 @Getter
 @Setter
 @NoArgsConstructor
-@Builder
 @AllArgsConstructor
+@Builder
 @ToString
-
 public class CartDTO {
 	
     private Integer id;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
-    private User user;
+    private List<CartItem> cartItems;
+    private BigDecimal total;
 
 }
