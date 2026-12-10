@@ -23,14 +23,8 @@ import lombok.ToString;
 public class CartDTO {
 	
     private Integer id;
-
-    
     private LocalDateTime createdAt;
-
-    
     private LocalDateTime updatedAt;
-    
-   
     private User user;
 
 }
