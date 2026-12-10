@@ -9,7 +9,7 @@ import com.ecommerce.services.interfaces.IUserServices;
 public class UserServiceImpl implements IUserServices{
 
 	@Override
-	public UserDTO create(UserReq req) throws Exception {
+	public UserDTO register(UserReq req) throws Exception {
 		// TODO Auto-generated method stub
 		return null;
 	}
