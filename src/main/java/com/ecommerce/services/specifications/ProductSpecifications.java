@@ -38,7 +38,7 @@ public class ProductSpecifications {
 			}
 			if (req.getInStock() != null) {
 				if(req.getInStock()) {
-					predicates.add()
+					
 				}
 			}
 			
