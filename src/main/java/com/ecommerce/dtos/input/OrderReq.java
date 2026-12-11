@@ -27,7 +27,6 @@ public class OrderReq {
 	@NotNull(groups = {ValidationGroup.Create.class , ValidationGroup.Update.class} , message ="total null")
     private BigDecimal total;
 
-	
 	@NotNull(groups = ValidationGroup.Create.class , message ="createdAt time null")
     private LocalDateTime createdAt;
 
