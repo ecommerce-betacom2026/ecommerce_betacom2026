@@ -4,9 +4,6 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
 
-import com.ecommerce.enums.OrderStatus;
-import com.ecommerce.models.OrderItem;
-
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
@@ -26,6 +23,6 @@ public class OrderDTO {
     private String status;
     private String address;
     private LocalDateTime createdAt;
-    private List<OrderItem> orderItems;
+    private List<OrderItemDTO> orderItems;
     private BigDecimal total;
 }

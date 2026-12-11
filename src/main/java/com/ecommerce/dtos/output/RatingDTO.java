@@ -23,5 +23,4 @@ public class RatingDTO {
 	    private String userName;
 	    private Integer stars;
 	    private String comment;
-	    private LocalDateTime createdAt;
 }

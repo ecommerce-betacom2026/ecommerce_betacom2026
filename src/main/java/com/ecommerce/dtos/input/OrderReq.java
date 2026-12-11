@@ -1,6 +1,6 @@
 package com.ecommerce.dtos.input;
 
-import java.time.LocalDateTime;
+
 import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
 import lombok.Setter;
@@ -25,7 +25,4 @@ public class OrderReq {
 
 	@NotNull(groups = {ValidationGroup.Create.class , ValidationGroup.Update.class} , message ="total null")
     private Integer total;
-	
-	@NotNull(groups = ValidationGroup.Create.class , message ="createdAt time null")
-    private LocalDateTime createdAt;
 }
