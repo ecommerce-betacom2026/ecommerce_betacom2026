@@ -1,5 +1,6 @@
 package com.ecommerce.dtos.input;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 import jakarta.validation.constraints.NotNull;
@@ -25,7 +26,7 @@ public class OrderReq {
     private String address;
 
 	@NotNull(groups = {ValidationGroup.Create.class , ValidationGroup.Update.class} , message ="total null")
-	private Integer total;
+	private BigDecimal total;
 	
 	@NotNull(groups = ValidationGroup.Create.class , message ="createdAt time null")
     private LocalDateTime createdAt;
