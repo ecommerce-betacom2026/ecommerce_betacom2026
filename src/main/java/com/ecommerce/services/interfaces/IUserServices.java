@@ -12,4 +12,5 @@ public interface IUserServices {
 	List<UserDTO> findAll() throws Exception;
 	UserDTO findById(Integer id) throws Exception;
 	UserDTO findByUsername(String username) throws Exception;
+	void activate(Integer id) throws Exception;
 }

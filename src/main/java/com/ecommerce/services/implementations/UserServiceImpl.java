@@ -6,8 +6,14 @@ import org.springframework.stereotype.Service;
 
 import com.ecommerce.dtos.input.UserReq;
 import com.ecommerce.dtos.output.UserDTO;
+import com.ecommerce.exceptions.EcommerceException;
+import com.ecommerce.mappers.UserMap;
+import com.ecommerce.models.Cart;
+import com.ecommerce.models.User;
+import com.ecommerce.repositories.IUserRepository;
 import com.ecommerce.services.interfaces.IUserServices;
 
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
@@ -16,42 +22,107 @@ import lombok.extern.slf4j.Slf4j;
 @RequiredArgsConstructor
 public class UserServiceImpl implements IUserServices{
 	
+	private final IUserRepository userR;
+	//qui va il password encoder
 	
 
 	@Override
+	@Transactional
 	public UserDTO register(UserReq req) throws Exception {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	public UserDTO update(UserReq req) throws Exception {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	public void delete(Integer id) throws Exception {
-		// TODO Auto-generated method stub
+		
+		if (userR.existsByEmail(req.getEmail()) || userR.existsByUserName(req.getUserName())) {
+			throw new EcommerceException("Email o Username già esistente");
+		}
+		
+		User user = new User();
+		user.setUserName(req.getUserName());
+		user.setEmail(req.getEmail());
+		user.setPassword(req.getPassword()); //da criptare
+		user.setBirthDate(req.getBirthDate());
+		
+		Cart cart = new Cart();
+		cart.setUser(user);
+		user.setCart(cart);
+		
+		User savedUser = userR.save(user);
+		
+		return UserMap.buildUserDto(savedUser);
 		
 	}
 
 	@Override
+	@Transactional
+	public UserDTO update(UserReq req) throws Exception {
+		
+		User user = userR.findById(req.getId())
+				.orElseThrow(() -> new EcommerceException("User non trovato"));
+		
+		if (userR.existsByEmail(req.getEmail()) 
+				&& !user.getEmail().equals(req.getEmail())) {
+			throw new EcommerceException("Email già esistente");
+		}
+		
+		if (userR.existsByUserName(req.getUserName()) 
+				&& !user.getUserName().equals(req.getUserName())) {
+			throw new EcommerceException("Username già esistente");
+		}
+		
+		user.setUserName(req.getUserName());
+		user.setEmail(req.getEmail());
+		user.setBirthDate(req.getBirthDate());
+		
+		
+		User updatedUser = userR.save(user);
+		
+		return UserMap.buildUserDto(updatedUser);
+	}			
+
+	@Override
+	public void delete(Integer id) throws Exception {
+		User user = userR.findById(id)
+			.orElseThrow(() -> new EcommerceException("User non trovato"));
+		
+		user.setActive(false);
+		userR.save(user); //soft delete
+		
+	}
+	
+	
+
+	@Override
 	public List<UserDTO> findAll() throws Exception {
-		// TODO Auto-generated method stub
-		return null;
+		return userR.findByActiveTrue().stream()
+				.map(UserMap::buildUserDto)
+				.toList();
 	}
 
 	@Override
 	public UserDTO findById(Integer id) throws Exception {
-		// TODO Auto-generated method stub
-		return null;
+		User u = userR.findById(id)
+				.orElseThrow(() -> new EcommerceException("Utente non trovato"));
+		
+		return UserMap.buildUserDto(u);
+				
 	}
 
 	@Override
 	public UserDTO findByUsername(String username) throws Exception {
-		// TODO Auto-generated method stub
-		return null;
+
+		    User user = userR.findByUserName(username)
+		        .orElseThrow(() -> new EcommerceException("User non trovato"));
+
+		    return UserMap.buildUserDto(user);
+	}
+
+	@Override
+	public void activate(Integer id) throws Exception {
+		 User user = userR.findById(id)
+		            .orElseThrow(() -> new EcommerceException("User non trovato"));
+
+		    user.setActive(true);
+
+		    userR.save(user);
+		
 	}
 
 }
