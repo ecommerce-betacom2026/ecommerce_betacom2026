@@ -38,12 +38,17 @@ public class ProductSpecifications {
 			}
 			if (req.getInStock() != null) {
 				if(req.getInStock()) {
-					
+					//mostra solo i prodotti disponibili
+					predicates.add(
+							cb.greaterThan(root.get("productStock"), 0)
+							);
+				} else {
+					//mostra solo i prodotti esauriti
+					predicates.add(
+							cb.equal(root.get("productStock"), 0)
+							);
 				}
 			}
-			
-			
-			
 			return cb.and(predicates.toArray(new Predicate[0]));
 		};
 	}

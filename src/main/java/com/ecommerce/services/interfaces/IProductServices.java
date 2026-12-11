@@ -14,6 +14,6 @@ public interface IProductServices {
 	List<ProductDTO> search(String name, String description, Integer categoryID, BigDecimal price, Boolean inStock) throws Exception;
 	ProductDTO findById (Integer id) throws Exception;
 	//ProductDTO findByCategory (Integer categoryID) throws Exception;
-	List<ProductDTO> findInStock (Boolean inStock) throws Exception; //tutti i prodotti con Stock > 0;
+	//List<ProductDTO> findInStock (Boolean inStock) throws Exception; //tutti i prodotti con Stock > 0;
  
 }

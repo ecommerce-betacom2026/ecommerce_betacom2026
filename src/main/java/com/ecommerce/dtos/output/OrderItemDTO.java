@@ -15,10 +15,10 @@ import lombok.ToString;
 @AllArgsConstructor
 @Builder
 @ToString
-public class OrderItemsDTO {
+public class OrderItemDTO {
 
     private Integer id;
     private Integer quantity;
-    private Integer unitPrice;
+    private BigDecimal unitPrice;
     private BigDecimal subtotal;
 }
