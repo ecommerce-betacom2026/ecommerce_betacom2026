@@ -16,6 +16,9 @@ import lombok.ToString;
 @ToString
 public class ProductReq {
 	
+	@NotNull(groups = ValidationGroup.Update.class)
+	private Integer id;
+	
 	@NotBlank(groups = {ValidationGroup.Create.class, ValidationGroup.Update.class}, message = "Il campo nome è obbligatorio")
 	@Size(max = 255, groups = {ValidationGroup.Create.class, ValidationGroup.Update.class}, message = "Il campo non puo' contenere più di 255 caratteri")
 	private String name;

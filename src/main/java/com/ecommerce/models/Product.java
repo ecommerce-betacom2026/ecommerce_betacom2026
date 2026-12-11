@@ -24,6 +24,9 @@ public class Product {
     private String name;
 
     private String description;
+    
+    @Column(nullable = false)
+    private Boolean active = true;
 
     @Column(nullable = false)
     private BigDecimal price;
