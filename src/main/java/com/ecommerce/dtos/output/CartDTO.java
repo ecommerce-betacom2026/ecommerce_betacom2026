@@ -22,9 +22,7 @@ import lombok.ToString;
 public class CartDTO {
 	
     private Integer id;
-    private LocalDateTime createdAt;
-    private LocalDateTime updatedAt;
-    private List<CartItem> cartItems;
+    private List<CartItemDTO> cartItems;
     private BigDecimal total;
 
 }

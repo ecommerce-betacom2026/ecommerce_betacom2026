@@ -22,7 +22,7 @@ public class CartItemDTO {
 	
     private Integer id;
     private Integer quantity;
-    private Cart cart;
-    private Product product;
+    private ProductDTO product;
     private BigDecimal subtotal;
+    
 }
