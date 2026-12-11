@@ -1,6 +1,8 @@
 package com.ecommerce.dtos.input;
 
 
+import java.math.BigDecimal;
+
 import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
 import lombok.Setter;
@@ -24,5 +26,5 @@ public class OrderReq {
     private String address;
 
 	@NotNull(groups = {ValidationGroup.Create.class , ValidationGroup.Update.class} , message ="total null")
-    private Integer total;
+    private BigDecimal total;
 }
