@@ -37,7 +37,7 @@ public class ProductSpecifications {
 						cb.lessThanOrEqualTo(root.get("price"), req.getPrice())); 
 			}
 			if (req.getInStock() != null) {
-				if(req.getInStock()) {
+				if(req.getInStock()22) {
 					
 				}
 			}
