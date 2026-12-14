@@ -13,5 +13,7 @@ public interface IProductRepository extends JpaRepository<Product, Integer>,
 
 	List<ProductDTO> findInStock ();
 	
+	List<Product> findByActiveTrue();
+	
 	
 }

@@ -24,5 +24,6 @@ public class CartItemDTO {
     private Integer quantity;
     private ProductDTO product;
     private BigDecimal subtotal;
+    //rimosso id
     
 }

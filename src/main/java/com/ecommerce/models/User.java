@@ -30,6 +30,9 @@ public class User {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Integer id;
 	
+	@Column(nullable = false)
+	private Boolean active = true;
+	
 	@Column(nullable = false, unique = true, length = 100, name = "username")
 	private String userName;
 	
