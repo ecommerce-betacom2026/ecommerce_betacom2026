@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 
 import com.ecommerce.dtos.input.UserReq;
+import com.ecommerce.dtos.output.MeDTO;
 import com.ecommerce.dtos.output.UserDTO;
 import com.ecommerce.exceptions.EcommerceException;
 import com.ecommerce.mappers.UserMap;
@@ -123,6 +124,20 @@ public class UserServiceImpl implements IUserServices{
 
 		    userR.save(user);
 		
+	}
+
+	@Override
+	public MeDTO me(Integer id) throws Exception {
+		
+		log.debug("login {}", id);
+		User u = userR.findById(id)
+				.orElseThrow(() -> new EcommerceException("user_invalid_pwd"));
+		
+		return MeDTO.builder()
+				.id(u.getId())
+				.userName(u.getUserName())
+				.role(u.getRole().toString())
+				.build();
 	}
 
 }

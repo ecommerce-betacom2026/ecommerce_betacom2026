@@ -3,6 +3,7 @@ package com.ecommerce.services.interfaces;
 import java.util.List;
 
 import com.ecommerce.dtos.input.UserReq;
+import com.ecommerce.dtos.output.MeDTO;
 import com.ecommerce.dtos.output.UserDTO;
 
 public interface IUserServices {
@@ -13,4 +14,5 @@ public interface IUserServices {
 	UserDTO findById(Integer id) throws Exception;
 	UserDTO findByUsername(String username) throws Exception;
 	void activate(Integer id) throws Exception;
+	MeDTO me (Integer id) throws Exception;
 }
