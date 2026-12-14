@@ -1,5 +1,6 @@
 # Maven
 target/
+bean/
 
 # Eclipse
 .classpath
@@ -13,3 +14,7 @@ target/
 # Environment
 .env
 application-local.properties
+
+#JWT
+src/main/resources/keys/private.pem
+src/main/resources/keys/public.pem

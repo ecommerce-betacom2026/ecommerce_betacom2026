@@ -20,7 +20,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
 @RequiredArgsConstructor
-@Slf4j
+@Slf4j 
 @Service
 public class CartServiceImpl implements ICartServices{
 
@@ -30,6 +30,7 @@ public class CartServiceImpl implements ICartServices{
 	private final CartMap cartM;
 	
 	@Override
+	@Transactional
 	public CartDTO getMyCart() throws Exception {
 		log.debug("get cart from user");
 		User user = getCurrentUserOrDefault();
@@ -38,6 +39,7 @@ public class CartServiceImpl implements ICartServices{
 	}
 
 	@Override
+	@Transactional
 	public CartDTO addProduct(CartItemReq request) throws Exception {
 		log.debug("add product (id:{}) to cart", request.getProductID());
 		if (request == null || request.getProductID() == null || request.getQuantity() == null || request.getQuantity() <= 0) {
