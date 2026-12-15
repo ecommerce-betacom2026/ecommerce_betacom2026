@@ -1,6 +1,6 @@
 package com.ecommerce.dtos.output;
 
-import com.ecommerce.enums.Roles;
+
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -13,7 +13,6 @@ import lombok.Setter;
 @Builder
 public class LoginDTO {
 	
-	private Integer id; 
-	private Roles role;
+	private String tokenType;
 	private String  accessToken;
 }

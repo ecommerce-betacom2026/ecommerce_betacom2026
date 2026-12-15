@@ -40,8 +40,7 @@ public class AuthImpl implements IAuthServices{
 	        String token = jwtService.generateToken(u);
 
 	        LoginDTO dto = LoginDTO.builder()
-	        		.id(u.getId())
-	        		.role(u.getRole())
+	        		.tokenType("access")
 	        		.accessToken(token)
 	        		.build();
 	        
@@ -67,8 +66,7 @@ public class AuthImpl implements IAuthServices{
         String token = jwtService.generateToken(u);
 
         return LoginDTO.builder()
-                .id(u.getId())
-                .role(u.getRole())
+        		.tokenType("access")
                 .accessToken(token)
                 .build();
 	}

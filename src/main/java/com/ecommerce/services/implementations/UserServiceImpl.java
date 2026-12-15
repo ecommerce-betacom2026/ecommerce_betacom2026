@@ -2,6 +2,7 @@ package com.ecommerce.services.implementations;
 
 import java.util.List;
 
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import com.ecommerce.dtos.input.UserReq;
@@ -10,6 +11,7 @@ import com.ecommerce.dtos.output.UserDTO;
 import com.ecommerce.exceptions.EcommerceException;
 import com.ecommerce.mappers.UserMap;
 import com.ecommerce.models.Cart;
+import com.ecommerce.models.CartItem;
 import com.ecommerce.models.User;
 import com.ecommerce.repositories.IUserRepository;
 import com.ecommerce.services.interfaces.IUserServices;
@@ -24,7 +26,7 @@ import lombok.extern.slf4j.Slf4j;
 public class UserServiceImpl implements IUserServices{
 	
 	private final IUserRepository userR;
-	//qui va il password encoder
+	private final PasswordEncoder encoder;
 	
 
 	@Override
@@ -38,7 +40,7 @@ public class UserServiceImpl implements IUserServices{
 		User user = new User();
 		user.setUserName(req.getUserName());
 		user.setEmail(req.getEmail());
-		user.setPassword(req.getPassword()); //da criptare
+		user.setPassword(encoder.encode(req.getPassword())); 
 		user.setBirthDate(req.getBirthDate());
 		
 		Cart cart = new Cart();
@@ -137,6 +139,9 @@ public class UserServiceImpl implements IUserServices{
 				.id(u.getId())
 				.userName(u.getUserName())
 				.role(u.getRole().toString())
+				.itemsCount(u.getCart().getCartItems().stream()
+				        .mapToInt(CartItem::getQuantity)
+				        .sum())
 				.build();
 	}
 

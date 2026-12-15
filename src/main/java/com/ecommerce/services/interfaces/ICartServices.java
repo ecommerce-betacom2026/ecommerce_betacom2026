@@ -6,10 +6,10 @@ import com.ecommerce.dtos.output.CartDTO;
 public interface ICartServices {
 
     // Recupera il carrello dell'utente
-    public CartDTO getMyCart() throws Exception;
+    public CartDTO getMyCart(Integer userID) throws Exception;
 
     // Aggiunge un prodotto
-    public CartDTO addProduct(CartItemReq request) throws Exception;
+    public CartDTO addProduct(CartItemReq request, Integer userID) throws Exception;
 
     // Modifica la quantità
     public CartDTO updateQuantity(Integer productID, Integer quantity) throws Exception;

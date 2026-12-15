@@ -1,10 +1,14 @@
 package com.ecommerce.services.implementations;
 
+import java.util.Optional;
+
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.ecommerce.dtos.input.CartItemReq;
 import com.ecommerce.dtos.output.CartDTO;
+import com.ecommerce.dtos.output.CartItemDTO;
+import com.ecommerce.exceptions.EcommerceException;
 import com.ecommerce.mappers.CartMap;
 import com.ecommerce.models.Cart;
 import com.ecommerce.models.CartItem;
@@ -31,51 +35,23 @@ public class CartServiceImpl implements ICartServices{
 	
 	@Override
 	@Transactional
-	public CartDTO getMyCart() throws Exception {
+	public CartDTO getMyCart(Integer userID) throws Exception {
 		log.debug("get cart from user");
-		User user = getCurrentUserOrDefault();
-        Cart cart = user.getCart(); 
-		return cartM.buildCartDto(cart);
+		
+		return cartR.findByUserId(userID);
 	}
 
 	@Override
 	@Transactional
-	public CartDTO addProduct(CartItemReq request) throws Exception {
+	public CartDTO addProduct(CartItemReq request, Integer userID) throws Exception {
 		log.debug("add product (id:{}) to cart", request.getProductID());
-		if (request == null || request.getProductID() == null || request.getQuantity() == null || request.getQuantity() <= 0) {
-            throw new IllegalArgumentException("Prodotto o quantità non validi");
-        }
-        User user = getCurrentUserOrDefault();
-        Cart cart = user.getCart();
-        
-        Product product = productR.findById(request.getProductID())
-                .orElseThrow(() -> new EntityNotFoundException("Prodotto non trovato"));
-
-        if (product.getProductStock() != null && product.getProductStock() < request.getQuantity()) {
-            throw new IllegalStateException("Quantità superiore alla disponibilità");
-        }
-
-        CartItem existingItem = cart.getCartItems().stream()
-                .filter(item -> item.getProduct().getId().equals(product.getId()))
-                .findFirst()
-                .orElse(null);
-
-        if (existingItem != null) {
-            int newQuantity = existingItem.getQuantity() + request.getQuantity();
-            if (product.getProductStock() != null && product.getProductStock() < newQuantity) {
-                throw new IllegalStateException("Quantità totale superiore alla disponibilità");
-            }
-            existingItem.setQuantity(newQuantity);
-        } else {
-            CartItem newItem = new CartItem();
-            newItem.setCart(cart);
-            newItem.setProduct(product);
-            newItem.setQuantity(request.getQuantity());
-            cart.getCartItems().add(newItem);
-        }
-        
-        Cart savedCart = cartR.save(cart);
-        return cartM.buildCartDto(savedCart);
+		//recupero carrello
+		Cart cart = cartR.findById(request.getCartID()).orElseThrow(() -> new EcommerceException("Carrello non trovato"));
+		
+		if (! cart.getUser().getId().equals(userID)) throw new EcommerceException("Non puoi modificare il carrello");
+		
+		//recuperare prodotto che stiamo aggiungendo
+		
 	}
 
 	@Override
