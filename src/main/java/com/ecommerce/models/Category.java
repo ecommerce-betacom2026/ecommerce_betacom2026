@@ -26,6 +26,9 @@ public class Category {
 	@Column(unique = true, nullable = false)
 	private String name;
 	
+	@Column(nullable = false)
+	private Boolean active = true;
+	
 	@OneToMany(mappedBy = "category")
 	private List<Product> products = new ArrayList<>();
 	

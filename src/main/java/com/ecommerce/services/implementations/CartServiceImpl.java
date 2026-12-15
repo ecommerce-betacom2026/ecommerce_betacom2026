@@ -1,13 +1,12 @@
 package com.ecommerce.services.implementations;
 
-import java.util.Optional;
+import java.time.LocalDateTime;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.ecommerce.dtos.input.CartItemReq;
 import com.ecommerce.dtos.output.CartDTO;
-import com.ecommerce.dtos.output.CartItemDTO;
 import com.ecommerce.exceptions.EcommerceException;
 import com.ecommerce.mappers.CartMap;
 import com.ecommerce.models.Cart;
@@ -31,7 +30,6 @@ public class CartServiceImpl implements ICartServices{
 	private final ICartRepository cartR;
 	private final IUserRepository userR;
 	private final IProductRepository productR;
-	private final CartMap cartM;
 	
 	@Override
 	@Transactional
@@ -46,21 +44,65 @@ public class CartServiceImpl implements ICartServices{
 	public CartDTO addProduct(CartItemReq request, Integer userID) throws Exception {
 		log.debug("add product (id:{}) to cart", request.getProductID());
 		//recupero carrello
-		Cart cart = cartR.findById(request.getCartID()).orElseThrow(() -> new EcommerceException("Carrello non trovato"));
+		Cart cart = cartR.findById(request.getCartID())
+				.orElseThrow(() -> new EcommerceException("Carrello non trovato"));
 		
 		if (! cart.getUser().getId().equals(userID)) throw new EcommerceException("Non puoi modificare il carrello");
 		
 		//recuperare prodotto che stiamo aggiungendo
+		Product product = productR.findById(request.getProductID())
+				.orElseThrow(() -> new EcommerceException("Prodotto non trovato"));
+		
+		//Controllo la quantità
+		if (request.getQuantity() == null || request.getQuantity() <= 0) throw new EcommerceException("La quantità dev essere maggiore di 0");
+		
+		//Controllo stock
+		if (product.getProductStock() < request.getQuantity()) throw new EcommerceException("Disponibilità insuffeciente");
+		
+		//Controllo prodotto se è gia presente nel carrello
+		CartItem cartItem = cart.getCartItems().stream()
+				.filter(item -> item.getProduct().getId().equals(product.getId()))
+				.findFirst()
+				.orElse(null);
+		
+		if (cartItem != null) { 
+			
+			//incremento la quantità del prodotto perchè gia presente
+			int updQuantity = cartItem.getQuantity() + request.getQuantity();
+			
+			if (updQuantity > product.getProductStock()) throw new EcommerceException("Disponibilità insufficiente");
+			
+			cartItem.setQuantity(updQuantity);
+		} else {
+			//prodotto non (già) presente nel carrello
+			CartItem newItem = new CartItem();
+			
+			newItem.setCart(cart);
+			newItem.setProduct(product);
+			newItem.setQuantity(request.getQuantity());
+			
+			cart.getCartItems().add(newItem);
+		}
+		
+		//Aggiorno la data
+		cart.setUpdatedAt(LocalDateTime.now());
+		
+		//Salvo il carrello
+		cartR.save(cart);
+		
+		return CartMap.buildCartDto(cart);
 		
 	}
 
 	@Override
 	@Transactional
-	public CartDTO updateQuantity(Integer productID, Integer quantity) throws Exception {
+	public CartDTO updateQuantity(Integer productID, Integer quantity, Integer userID) throws Exception {
 		if (productID == null || quantity == null) {
             throw new IllegalArgumentException("Parametri non validi");
         }
-        User user = getCurrentUserOrDefault();
+		User user = userR.findById(userID)
+				.orElseThrow(() -> new EcommerceException("Utente non trovato"));
+		
         Cart cart = user.getCart();
 
         CartItem item = cart.getCartItems().stream()
@@ -79,16 +121,18 @@ public class CartServiceImpl implements ICartServices{
         }
         
         Cart savedCart = cartR.save(cart);
-        return cartM.buildCartDto(savedCart);
+        return CartMap.buildCartDto(savedCart);
 	}
 
 	@Override
 	@Transactional
-	public void removeProduct(Integer productID) throws Exception {
+	public void removeProduct(Integer productID, Integer userID) throws Exception {
 		if (productID == null) {
             throw new IllegalArgumentException("ID prodotto non valido");
         }
-        User user = getCurrentUserOrDefault();
+		User user = userR.findById(userID)
+				.orElseThrow(() -> new EcommerceException("Utente non trovato"));
+		
         Cart cart = user.getCart();
 
         boolean removed = cart.getCartItems().removeIf(item -> item.getProduct().getId().equals(productID));
@@ -101,21 +145,15 @@ public class CartServiceImpl implements ICartServices{
 
 	@Override
 	@Transactional
-	public void clearCart() throws Exception {
-		User user = getCurrentUserOrDefault();
+	public void clearCart(Integer userID) throws Exception {
+		User user = userR.findById(userID)
+				.orElseThrow(() -> new EcommerceException("Utente non trovato"));
+		
         Cart cart = user.getCart();
 
         cart.getCartItems().clear();
         cartR.save(cart);
 		
 	}
-	
-	
-	// TEST USER
-	private static final Integer DEFAULT_TEST_USER_ID = 1;
-	private User getCurrentUserOrDefault() {
-        return userR.findById(DEFAULT_TEST_USER_ID)
-                .orElseThrow(() -> new EntityNotFoundException("Utente di test non trovato")); 
-    }
 
 }

@@ -12,12 +12,12 @@ public interface ICartServices {
     public CartDTO addProduct(CartItemReq request, Integer userID) throws Exception;
 
     // Modifica la quantità
-    public CartDTO updateQuantity(Integer productID, Integer quantity) throws Exception;
+    public CartDTO updateQuantity(Integer productID, Integer quantity, Integer userID) throws Exception;
 
     // Rimuove un prodotto
-    public void removeProduct(Integer productID) throws Exception;
+    public void removeProduct(Integer productID, Integer userID) throws Exception;
 
     // Svuota il carrello
-    public void clearCart() throws Exception;
+    public void clearCart(Integer userID) throws Exception;
 	
 }

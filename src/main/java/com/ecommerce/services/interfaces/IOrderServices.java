@@ -9,10 +9,10 @@ import com.ecommerce.enums.OrderStatus;
 public interface IOrderServices {
 
 	//Crea un ordine a partire dal carrello
-	OrderDTO createOrder(OrderReq request) throws Exception;
+	OrderDTO createOrder(OrderReq request, Integer userID) throws Exception;
 	
 	//Recupera gli ordini dell'utente autenticato
-	List<OrderDTO> findMyOrders() throws Exception;   
+	List<OrderDTO> findMyOrders(Integer userID) throws Exception;   
 	
 	//Recupera i dettagli di un ordine
 	OrderDTO findById(Integer id) throws Exception;   

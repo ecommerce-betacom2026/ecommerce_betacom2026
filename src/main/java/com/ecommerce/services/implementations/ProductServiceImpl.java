@@ -70,7 +70,7 @@ public class ProductServiceImpl implements IProductServices {
 		Product product = productR.findById(id)
 	        .orElseThrow(() -> new EcommerceException("Prodotto non trovato"));
 		
-		product.setActive(false);
+		product.setActive(false); //soft delete
 		productR.save(product);
 		
 	}

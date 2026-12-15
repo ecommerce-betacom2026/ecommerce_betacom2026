@@ -7,8 +7,8 @@ import com.ecommerce.dtos.output.RatingDTO;
 
 public interface IRatingServices {
 	
-	RatingDTO create (RatingReq req) throws Exception;
-	RatingDTO update (RatingReq req) throws Exception;
-	void delete (Integer id) throws Exception;
+	RatingDTO create (RatingReq req, Integer userID) throws Exception;
+	RatingDTO update (RatingReq req, Integer userID) throws Exception;
+	void delete (Integer id, Integer userID) throws Exception;
 	List<RatingDTO> findByProduct (Integer productID) throws Exception;
 }

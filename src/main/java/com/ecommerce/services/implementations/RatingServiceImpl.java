@@ -27,25 +27,21 @@ import lombok.extern.slf4j.Slf4j;
 @Slf4j
 public class RatingServiceImpl implements IRatingServices {
 	private final IRatingRepository ratR;
-	private final IUserRepository    usR;
-	private final IProductRepository    proR;
-	
-	
-	
+	private final IUserRepository usR;
+	private final IProductRepository proR;
 
 	@Transactional
 	@Override
-	public RatingDTO create(RatingReq req) throws Exception {
+	public RatingDTO create(RatingReq req, Integer userID) throws Exception {
 	    log.debug("create {}", req);
 
+	    if (userID == null) throw new EcommerceException("User Id non trovato");
+	    
 	    Product pr = proR.findById(req.getProductID())
 	            .orElseThrow(() -> new EcommerceException("prodotto not found"));
-
-	    Authentication authentication =
-	            SecurityContextHolder.getContext().getAuthentication();
-
-	    User us = usR.findByUserName(authentication.getName())
-	            .orElseThrow(() -> new EcommerceException("utente not found"));
+	
+	    User us = usR.findById(userID)
+	    		.orElseThrow(() -> new EcommerceException("Utente non trovato"));
 
 	    Rating rat = new Rating();
 
@@ -60,11 +56,16 @@ public class RatingServiceImpl implements IRatingServices {
 	
 	@Transactional
     @Override
-    public RatingDTO update(RatingReq req) throws Exception {
+    public RatingDTO update(RatingReq req, Integer userID) throws Exception {
         log.debug("update {}", req);
 
         Rating rat = ratR.findById(req.getProductID())
                 .orElseThrow(() -> new EcommerceException("rating not found"));
+        
+        User us = usR.findById(userID)
+	    		.orElseThrow(() -> new EcommerceException("Utente non trovato"));
+        
+        if (!rat.getUser().getId().equals(us.getId())) throw new EcommerceException("Non puoi modificare la recensione");
 
         if (req.getStars() != null)
             rat.setStars(req.getStars());
@@ -78,11 +79,19 @@ public class RatingServiceImpl implements IRatingServices {
 
 	@Transactional
     @Override
-    public void delete(Integer id) throws Exception {
+    public void delete(Integer id, Integer userID) throws Exception {
         log.debug("delete {}", id);
 
         Rating rat = ratR.findById(id)
                 .orElseThrow(() -> new EcommerceException("Valutazione non trovato"));
+        
+
+        User us = usR.findById(userID)
+	    		.orElseThrow(() -> new EcommerceException("Utente non trovato"));
+        
+        if (!rat.getUser().getId().equals(us.getId())) {
+            throw new EcommerceException("Non puoi eliminare questa recensione");
+        }
 
         ratR.delete(rat);
 
@@ -96,7 +105,7 @@ public class RatingServiceImpl implements IRatingServices {
         Product pr = proR.findById(productID)
                 .orElseThrow(() -> new EcommerceException("prodotto not found"));
 
-        List<Rating> ratings = ratR.findByProduct_Id(pr.getId());
+        List<Rating> ratings = ratR.findByProductId(pr.getId());
 
         return RatingMap.buildRatingDTO(ratings);
     }

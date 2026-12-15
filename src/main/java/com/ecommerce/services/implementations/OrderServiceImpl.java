@@ -19,7 +19,6 @@ import com.ecommerce.models.Product;
 import com.ecommerce.models.User;
 import com.ecommerce.repositories.ICartRepository;
 import com.ecommerce.repositories.IOrderRepository;
-import com.ecommerce.repositories.IProductRepository;
 import com.ecommerce.repositories.IUserRepository;
 import com.ecommerce.services.interfaces.IOrderServices;
 
@@ -34,13 +33,12 @@ public class OrderServiceImpl implements IOrderServices {
 	
 	private final IOrderRepository orderR;
 	private final ICartRepository cartR;
-	private final IProductRepository productR;
 	private final IUserRepository userR;
 
 	@Transactional
 	@Override
-	public OrderDTO createOrder(OrderReq req) throws Exception {
-		log.debug("create {}", req);
+	public OrderDTO createOrder(OrderReq req, Integer userID) throws Exception {
+		log.debug("create {} | {}", req, userID);
 
 		User u = userR.findById(req.getUserID())
 				.orElseThrow(() -> new EcommerceException("User not found"));
@@ -93,9 +91,15 @@ public class OrderServiceImpl implements IOrderServices {
 
 	@Transactional
 	@Override
-	public List<OrderDTO> findMyOrders() throws Exception {
+	public List<OrderDTO> findMyOrders(Integer userID) throws Exception {
 		
-		return null;
+		if(userID == null) {
+			throw new EcommerceException("user id non valido");
+		} 
+		
+		List<Order> orders = orderR.findByUserId(userID);
+		return OrderMap.buildOrderDto(orders);
+		
 	}
 
 	@Transactional
