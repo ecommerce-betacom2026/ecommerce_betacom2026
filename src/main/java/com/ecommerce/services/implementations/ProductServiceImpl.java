@@ -17,6 +17,7 @@ import com.ecommerce.repositories.IProductRepository;
 import com.ecommerce.services.interfaces.IProductServices;
 import com.ecommerce.services.specifications.ProductSpecifications;
 
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
@@ -29,6 +30,7 @@ public class ProductServiceImpl implements IProductServices {
 	private final ICategoryRepository categoryR;
 	
 	@Override
+	@Transactional
 	public ProductDTO create(ProductReq req) throws Exception {
 		Product product = new Product();
 		
@@ -47,6 +49,7 @@ public class ProductServiceImpl implements IProductServices {
 	}
 
 	@Override
+	@Transactional
 	public ProductDTO update(ProductReq req) throws Exception {
 		Product product = productR.findById(req.getId())
 		        .orElseThrow(() -> new EcommerceException("Prodotto non trovato"));
@@ -66,6 +69,7 @@ public class ProductServiceImpl implements IProductServices {
 	}
 
 	@Override
+	@Transactional
 	public void delete(Integer id) throws Exception {
 		Product product = productR.findById(id)
 	        .orElseThrow(() -> new EcommerceException("Prodotto non trovato"));
@@ -76,6 +80,7 @@ public class ProductServiceImpl implements IProductServices {
 	}
 
 	@Override
+	@Transactional
 	public List<ProductDTO> search(String name, String description, Integer categoryID, BigDecimal price,
 			Boolean inStock) throws Exception {
 		ProductSearchReq req = new ProductSearchReq();
@@ -92,6 +97,7 @@ public class ProductServiceImpl implements IProductServices {
 	}
 
 	@Override
+	@Transactional
 	public ProductDTO findById(Integer id) throws Exception {
 		Product product = productR.findById(id)
 		        .orElseThrow(() -> new EcommerceException("Prodotto non trovato"));

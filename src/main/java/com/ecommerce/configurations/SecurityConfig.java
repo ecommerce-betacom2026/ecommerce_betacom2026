@@ -24,7 +24,7 @@ import org.springframework.security.web.SecurityFilterChain;
 public class SecurityConfig {
 
 	@Bean
-    public SecurityFilterChain securityFilterChain(
+    SecurityFilterChain securityFilterChain(
             HttpSecurity http,
             JwtAuthenticationConverter jwtAuthenticationConverter,
             @Qualifier("jwtDecoder") JwtDecoder jwtDecoder) throws Exception {
@@ -37,9 +37,9 @@ public class SecurityConfig {
                 )
             )
             .authorizeHttpRequests(auth -> auth              //da cambiare
-                .requestMatchers("/rest/utente/public/**").permitAll()
-                .requestMatchers("/rest/**/admin/**").hasRole("ADMIN")
-                .requestMatchers("/rest/**/user/**").hasAnyRole("USER", "ADMIN")
+                .requestMatchers("/rest/user/public/**").permitAll()
+                .requestMatchers("/rest/user/admin/**").hasRole("ADMIN")
+                .requestMatchers("/rest/user/user/**").hasAnyRole("USER", "ADMIN")
                 .requestMatchers("/swagger-ui/**","/swagger-ui.html","/v3/api-docs/**").permitAll()
                 .anyRequest() .authenticated()
 
@@ -53,7 +53,7 @@ public class SecurityConfig {
 	
 	
 	 @Bean
-	    public JwtAuthenticationConverter jwtAuthenticationConverter() {
+	 JwtAuthenticationConverter jwtAuthenticationConverter() {
 
 	        JwtAuthenticationConverter converter = new JwtAuthenticationConverter();
 	        converter.setJwtGrantedAuthoritiesConverter(jwt -> {
@@ -67,7 +67,7 @@ public class SecurityConfig {
 	    }
 	 
 	 @Bean
-	    public AuthenticationManager authenticationManager(
+	 AuthenticationManager authenticationManager(
 	            AuthenticationConfiguration configuration)
 	            throws Exception {
 
@@ -75,7 +75,7 @@ public class SecurityConfig {
 	    }
 	    
 	    @Bean
-	    public PasswordEncoder passwordEncoder() { 
+	    PasswordEncoder passwordEncoder() { 
 	        return new BCryptPasswordEncoder();
 	    }
 	

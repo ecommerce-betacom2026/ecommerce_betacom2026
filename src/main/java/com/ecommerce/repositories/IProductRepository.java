@@ -10,8 +10,6 @@ import com.ecommerce.models.Product;
 
 public interface IProductRepository extends JpaRepository<Product, Integer>,
 											JpaSpecificationExecutor<Product>{
-
-	List<ProductDTO> findInStock ();
 	
 	List<Product> findByActiveTrue();
 	

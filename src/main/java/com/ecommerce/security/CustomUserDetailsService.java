@@ -29,6 +29,7 @@ public class CustomUserDetailsService implements UserDetailsService{
 				.username(u.getUserName())
 				.password(u.getPassword())
 				.roles(u.getRole().name())
+				.disabled(!Boolean.TRUE.equals(u.getActive())) // gestisce l'attivazione dell'utente
 				.build();
 	}
 	
