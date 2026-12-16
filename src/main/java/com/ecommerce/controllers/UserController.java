@@ -49,7 +49,7 @@ public class UserController {
 		
 		UserDTO userDto = userS.update(req , id.intValue());
 		
-		return ResponseEntity.status(HttpStatus.OK).body(userDto);
+		return ResponseEntity.status(HttpStatus.OK).body(userDto); 
 	}
 	
 	@DeleteMapping("/admin/delete/{id}")
@@ -68,7 +68,7 @@ public class UserController {
 	}
 	
 	@GetMapping("/user/findById")
-	public ResponseEntity<Object> findById (Integer userID) throws Exception {
+	public ResponseEntity<Object> findById (@RequestParam Integer userID) throws Exception {
 		
 		return ResponseEntity.ok(userS.findById(userID)); 
 	}
