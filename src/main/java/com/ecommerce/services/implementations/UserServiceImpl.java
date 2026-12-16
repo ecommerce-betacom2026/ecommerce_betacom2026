@@ -145,4 +145,11 @@ public class UserServiceImpl implements IUserServices{
 				.build();
 	}
 
+	@Override
+	public List<UserDTO> findAllByActiveFalse() throws Exception {
+		return userR.findByActiveFalse().stream()
+				.map(UserMap::buildUserDto)
+				.toList();
+	}
+
 }

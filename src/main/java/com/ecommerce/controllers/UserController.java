@@ -18,6 +18,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.ecommerce.dtos.input.UserReq;
 import com.ecommerce.dtos.input.ValidationGroup;
 import com.ecommerce.dtos.output.ResponseDTO;
+import com.ecommerce.dtos.output.UserDTO;
 import com.ecommerce.services.interfaces.IUserServices;
 
 import io.swagger.v3.oas.annotations.security.SecurityRequirements;
@@ -34,27 +35,21 @@ public class UserController {
 	
 	@SecurityRequirements
 	@PostMapping("/public/register")
-	public ResponseEntity<ResponseDTO> register(
+	public ResponseEntity<UserDTO> register(
 			@RequestBody(required = true) @Validated(ValidationGroup.Create.class) UserReq req) throws Exception {
 			
-			userS.register(req);
-			return ResponseEntity.status(HttpStatus.CREATED).body(ResponseDTO.builder()
-				.msg("create successful")
-				.build() 
-				); 
+			UserDTO userDto = userS.register(req);
+			return ResponseEntity.status(HttpStatus.CREATED).body(userDto);
 		}
 
 	@PatchMapping("/user/update")
-	public ResponseEntity<ResponseDTO> update(
+	public ResponseEntity<UserDTO> update(
 			@AuthenticationPrincipal(expression = "claims['userID']") Long id,
 			@RequestBody(required = true)  UserReq req) throws Exception{
 		
-		userS.update(req , id.intValue());
+		UserDTO userDto = userS.update(req , id.intValue());
 		
-		return ResponseEntity.ok(ResponseDTO.builder()
-				.msg("update successful")
-				.build() 
-				);
+		return ResponseEntity.status(HttpStatus.OK).body(userDto);
 	}
 	
 	@DeleteMapping("/admin/delete/{id}")
@@ -79,6 +74,20 @@ public class UserController {
 	}
 	
 	
+	@GetMapping("/admin/activate")
+	public ResponseEntity<ResponseDTO> activate(@RequestParam Integer id)throws Exception {
+	   userS.activate(id);
+	   
+	   return ResponseEntity.ok(ResponseDTO.builder()
+			   .msg("activate succesfull")
+			   .build()
+			   );
+	}
 	
+	@GetMapping("/admin/findAllByActiveFalse")
+	public ResponseEntity<Object> findAllByActiveFalse() throws Exception {
+		
+		return ResponseEntity.ok(userS.findAllByActiveFalse());
+	}
 	
 }

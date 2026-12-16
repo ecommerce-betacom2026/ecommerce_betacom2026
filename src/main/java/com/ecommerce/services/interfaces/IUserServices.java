@@ -11,6 +11,7 @@ public interface IUserServices {
 	UserDTO update(UserReq req, Integer userID) throws Exception;
 	void delete(Integer id) throws Exception;
 	List<UserDTO> findAll() throws Exception;
+	List<UserDTO> findAllByActiveFalse() throws Exception;
 	UserDTO findById(Integer id) throws Exception;
 	UserDTO findByUsername(String username) throws Exception;
 	void activate(Integer id) throws Exception;

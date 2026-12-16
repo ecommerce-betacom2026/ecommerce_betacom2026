@@ -14,5 +14,7 @@ public interface IUserRepository extends JpaRepository<User, Integer> {
 	
 	List<User> findByActiveTrue();
 	
+	List<User> findByActiveFalse();
+	
 	Optional<User> findByUserName(String username);
 }
