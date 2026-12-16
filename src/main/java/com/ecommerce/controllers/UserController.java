@@ -1,10 +1,17 @@
 package com.ecommerce.controllers;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 
@@ -26,16 +33,52 @@ public class UserController {
 	private final IUserServices userS;
 	
 	@SecurityRequirements
-	@PostMapping("/public/create")
-	public ResponseEntity<ResponseDTO> create(
+	@PostMapping("/public/register")
+	public ResponseEntity<ResponseDTO> register(
 			@RequestBody(required = true) @Validated(ValidationGroup.Create.class) UserReq req) throws Exception {
-			ResponseDTO r = new ResponseDTO();
 			
 			userS.register(req);
-			return ResponseEntity.ok(ResponseDTO.builder()
-				.msg("create sucessfull")
-				.build()
-				);
+			return ResponseEntity.status(HttpStatus.CREATED).body(ResponseDTO.builder()
+				.msg("create successful")
+				.build() 
+				); 
 		}
 
+	@PatchMapping("/user/update")
+	public ResponseEntity<ResponseDTO> update(
+			@AuthenticationPrincipal(expression = "claims['userID']") Long id,
+			@RequestBody(required = true)  UserReq req) throws Exception{
+		
+		userS.update(req , id.intValue());
+		
+		return ResponseEntity.ok(ResponseDTO.builder()
+				.msg("update successful")
+				.build() 
+				);
+	}
+	
+	@DeleteMapping("/admin/delete/{id}")
+	public ResponseEntity<ResponseDTO> delete(@PathVariable (required = true) Integer id) throws Exception {
+		userS.delete(id);
+		return ResponseEntity.ok(ResponseDTO.builder()
+				.msg("delete successful")
+				.build()
+				);
+	}
+	
+	@GetMapping("/admin/findAll")
+	public ResponseEntity<Object> findAll () throws Exception {
+		
+		return ResponseEntity.ok(userS.findAll());
+	}
+	
+	@GetMapping("/user/findById")
+	public ResponseEntity<Object> findById (Integer userID) throws Exception {
+		
+		return ResponseEntity.ok(userS.findById(userID)); 
+	}
+	
+	
+	
+	
 }

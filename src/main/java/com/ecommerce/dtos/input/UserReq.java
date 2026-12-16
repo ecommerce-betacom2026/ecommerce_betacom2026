@@ -15,8 +15,6 @@ import lombok.ToString;
 @ToString
 public class UserReq {
 	
-	@NotNull(groups = ValidationGroup.Update.class , message ="user non trovato")
-	private Integer id;
 		
 	@NotNull(groups = {ValidationGroup.Create.class , ValidationGroup.Update.class} , message ="username non valido")
 	private String userName;

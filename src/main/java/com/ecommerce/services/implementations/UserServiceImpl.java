@@ -55,9 +55,9 @@ public class UserServiceImpl implements IUserServices{
 
 	@Override
 	@Transactional
-	public UserDTO update(UserReq req) throws Exception {
+	public UserDTO update(UserReq req, Integer userID) throws Exception {
 		
-		User user = userR.findById(req.getId())
+		User user = userR.findById(userID)
 				.orElseThrow(() -> new EcommerceException("User non trovato"));
 		
 		if (userR.existsByEmail(req.getEmail()) 

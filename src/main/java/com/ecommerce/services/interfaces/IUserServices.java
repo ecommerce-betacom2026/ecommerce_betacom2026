@@ -8,7 +8,7 @@ import com.ecommerce.dtos.output.UserDTO;
 
 public interface IUserServices {
 	UserDTO register(UserReq req) throws Exception;
-	UserDTO update(UserReq req) throws Exception;
+	UserDTO update(UserReq req, Integer userID) throws Exception;
 	void delete(Integer id) throws Exception;
 	List<UserDTO> findAll() throws Exception;
 	UserDTO findById(Integer id) throws Exception;

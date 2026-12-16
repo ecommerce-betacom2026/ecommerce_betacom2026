@@ -45,7 +45,7 @@ public class JwtService {
      *  "sub": "testuser",         Username dell'utente
      *  "iat": 1793800000,         Data e ora di emissione
      *  "exp": 1793803600,         Data e ora di scadenza
-     *  "userId": 1,               identificativo dell'utente
+     *  "userID": 1,               identificativo dell'utente
      *  "role": "USER"             Ruolo USER oppure ADMIN
      *  "type": "access"
      * }
@@ -62,7 +62,7 @@ public class JwtService {
                         expirationMinutes,
                         ChronoUnit.MINUTES))
                 .subject(u.getUserName())
-                .claim("userId", u.getId())
+                .claim("userID", u.getId())
                 .claim("role", u.getRole().name())
                 .claim("type", "access")     // per fare la differenza fra access token e refresh token
                 .build();
