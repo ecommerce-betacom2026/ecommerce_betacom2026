@@ -16,6 +16,6 @@ import lombok.ToString;
 public class CategoryDTO {
 
 	private Integer id;
-	private String nome;
+	private String name;
 
 }

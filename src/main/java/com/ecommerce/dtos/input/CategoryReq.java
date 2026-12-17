@@ -14,5 +14,5 @@ public class CategoryReq {
 	private Integer id;
 	
 	@NotNull(groups = {ValidationGroup.Create.class , ValidationGroup.Update.class} , message = "manca-nome" )	
-	private String nome;
+	private String name;
 }
