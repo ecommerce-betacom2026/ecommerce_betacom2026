@@ -15,6 +15,7 @@ public class ProductMap {
 				.categoryName(p.getCategory().getName())
 				.productStock(p.getProductStock())
 				.categoryId(p.getCategory().getId())
+				.image(p.getImage())
 				.build();
 	}
 	
