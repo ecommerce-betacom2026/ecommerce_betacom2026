@@ -40,7 +40,7 @@ public class OrderServiceImpl implements IOrderServices {
 	public OrderDTO createOrder(OrderReq req, Integer userID) throws Exception {
 		log.debug("create {} | {}", req, userID);
 
-		User u = userR.findById(req.getUserID())
+		User u = userR.findById(userID)
 				.orElseThrow(() -> new EcommerceException("User not found"));
 
 		// Recupera il carrello dell'utente 

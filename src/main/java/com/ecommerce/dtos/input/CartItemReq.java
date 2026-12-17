@@ -17,9 +17,6 @@ public class CartItemReq {
 	@PositiveOrZero (groups = {ValidationGroup.Create.class, ValidationGroup.Update.class} ,message = "Quantità invalida")
     private Integer quantity;
 	
-	@NotNull (groups = {ValidationGroup.Create.class , ValidationGroup.Update.class} ,message = "Carrello nullo")
-    private Integer cartID;
-	
 	@NotNull (groups = {ValidationGroup.Create.class , ValidationGroup.Update.class} ,message = "Prodotto nullo")
     private Integer productID;
 

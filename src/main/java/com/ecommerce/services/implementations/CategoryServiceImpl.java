@@ -23,10 +23,10 @@ public class CategoryServiceImpl implements ICategoryServices {
 	private final ICategoryRepository categoryRepository;
 
 	public CategoryDTO create(CategoryReq req) throws Exception {
-		log.info("Creazione categoria: {}", req.getNome());
+		log.info("Creazione categoria: {}", req.getName());
 
 		Category category = new Category();
-		category.setName(req.getNome());
+		category.setName(req.getName());
 
 		Category saved = categoryRepository.save(category);
 		return toDTO(saved);
@@ -36,7 +36,7 @@ public class CategoryServiceImpl implements ICategoryServices {
 		log.info("Aggiornamento categoria con id: {}", req.getId());
 
 		Category category = categoryRepository.findById(req.getId()).orElseThrow();
-		category.setName(req.getNome());
+		category.setName(req.getName());
 
 		Category updated = categoryRepository.save(category);
 		return toDTO(updated);
@@ -82,7 +82,7 @@ public class CategoryServiceImpl implements ICategoryServices {
 	private CategoryDTO toDTO(Category category) {
 		CategoryDTO dto = new CategoryDTO();
 		dto.setId(category.getId());
-		dto.setNome(category.getName());
+		dto.setName(category.getName());
 		return dto;
 	}
 }

@@ -83,11 +83,11 @@ public class RatingServiceImpl implements IRatingServices {
         log.debug("delete {}", id);
 
         Rating rat = ratR.findById(id)
-                .orElseThrow(() -> new EcommerceException("Valutazione non trovato"));
+                .orElseThrow(() -> new EcommerceException("Valutazione non trovata"));
         
 
         User us = usR.findById(userID)
-	    		.orElseThrow(() -> new EcommerceException("Utente non trovato"));
+	    		.orElseThrow(() -> new EcommerceException("Utente non trovata"));
         
         if (!rat.getUser().getId().equals(us.getId())) {
             throw new EcommerceException("Non puoi eliminare questa recensione");
@@ -95,7 +95,7 @@ public class RatingServiceImpl implements IRatingServices {
 
         ratR.delete(rat);
 
-        log.debug("Valutazione cancellata");
+        log.debug("Recensione cancellata");
     }
 
 	@Override
