@@ -1,7 +1,5 @@
 package com.ecommerce.dtos.input;
 
-import java.math.BigDecimal;
-import java.time.LocalDateTime;
 import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
 import lombok.Setter;
