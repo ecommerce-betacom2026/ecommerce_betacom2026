@@ -7,6 +7,6 @@ import com.ecommerce.models.Cart;
 
 public interface ICartRepository extends JpaRepository<Cart, Integer>{
 	Boolean existsByUserId(Integer userID);
-	CartDTO findByUserId(Integer userID);
+	Cart findByUserId(Integer userID);
 
 }

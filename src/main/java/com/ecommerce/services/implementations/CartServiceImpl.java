@@ -31,23 +31,15 @@ public class CartServiceImpl implements ICartServices{
 	private final IUserRepository userR;
 	private final IProductRepository productR;
 	
-	@Override
-	@Transactional
-	public CartDTO getMyCart(Integer userID) throws Exception {
-		log.debug("get cart from user");
-		
-		return cartR.findByUserId(userID);
-	}
 
 	@Override
 	@Transactional
 	public CartDTO addProduct(CartItemReq request, Integer userID) throws Exception {
 		log.debug("add product (id:{}) to cart", request.getProductID());
 		//recupero carrello
-		Cart cart = cartR.findById(request.getCartID())
-				.orElseThrow(() -> new EcommerceException("Carrello non trovato"));
+		Cart cart = cartR.findByUserId(userID);
 		
-		if (! cart.getUser().getId().equals(userID)) throw new EcommerceException("Non puoi modificare il carrello");
+		if (!cart.getUser().getId().equals(userID)) throw new EcommerceException("Non puoi modificare il carrello");
 		
 		//recuperare prodotto che stiamo aggiungendo
 		Product product = productR.findById(request.getProductID())
@@ -154,6 +146,12 @@ public class CartServiceImpl implements ICartServices{
         cart.getCartItems().clear();
         cartR.save(cart);
 		
+	}
+
+	@Override
+	public CartDTO getMyCart(Integer userID) throws Exception {
+		// TODO Auto-generated method stub
+		return null;
 	}
 
 }
