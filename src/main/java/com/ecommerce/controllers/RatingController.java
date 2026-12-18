@@ -3,9 +3,11 @@ package com.ecommerce.controllers;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -27,32 +29,41 @@ public class RatingController {
 	
 	private final IRatingServices ratingS;
 	
-	@GetMapping("user/create")
-	public ResponseEntity<RatingDTO> create(RatingReq req, @AuthenticationPrincipal(expression = "claims['userID']") Long id) throws Exception {
-		RatingDTO rDTO = ratingS.create(req, id.intValue());
+	@PostMapping("/user/create")
+	public ResponseEntity<RatingDTO> create(
+	        @RequestBody RatingReq req,
+	        @AuthenticationPrincipal Jwt jwt) throws Exception {
+
+		Integer userId = jwt.getClaim("userID");
 		
-		return ResponseEntity.status(HttpStatus.CREATED).body(rDTO);
+	    RatingDTO rDTO = ratingS.create(req, userId);
+
+	    return ResponseEntity.status(HttpStatus.CREATED).body(rDTO);
 	}
 	
-	@PatchMapping("/product/admin/update")
-	public ResponseEntity<RatingDTO> update (@AuthenticationPrincipal(expression = "claims['userID']") Long id, @RequestBody(required = true)  RatingReq req) throws Exception{
+	@PatchMapping("/user/update")
+	public ResponseEntity<RatingDTO> update ( @RequestParam Integer id,
+	        @AuthenticationPrincipal Jwt jwt,
+	        @RequestBody RatingReq req) throws Exception{
 		
-		RatingDTO rDTO = ratingS.update(req, id.intValue());
+		Integer userId = jwt.getClaim("userID");
+		RatingDTO rDTO = ratingS.update(id, req,  userId);
 		
 		return ResponseEntity.status(HttpStatus.OK).body(rDTO);
 	}
 	
-	@DeleteMapping("/product/admin/delete")
-	public ResponseEntity<ResponseDTO> delete (@AuthenticationPrincipal(expression = "claims['userID']") Long userId, @RequestParam Integer id) throws Exception{
+	@DeleteMapping("/user/delete")
+	public ResponseEntity<ResponseDTO> delete (@AuthenticationPrincipal Jwt jwt, @RequestParam Integer id) throws Exception{
 		
-		ratingS.delete(id, id);
+		Integer userId = jwt.getClaim("userID");
+		ratingS.delete(id, userId);
 		return ResponseEntity.ok(ResponseDTO.builder()
 				.msg("delete successful")
 				.build()
 				);
 	}
 	
-	@GetMapping("/product/admin/findByProduct")
+	@GetMapping("/user/findByProduct")
 	public ResponseEntity<Object> findById (@RequestParam Integer id) throws Exception {
 		
 		return ResponseEntity.ok(ratingS.findByProduct(id));
