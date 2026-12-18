@@ -48,8 +48,8 @@ public class SecurityConfig {
                 .requestMatchers("/rest/order/user/**").hasAnyRole("USER", "ADMIN")
                 .requestMatchers("/rest/product/admin/**").hasRole("ADMIN")
                 .requestMatchers("/rest/product/user/**").hasAnyRole("USER", "ADMIN")
-                .requestMatchers("/rest/rating/admin/**").hasRole("ADMIN")
                 .requestMatchers("/rest/rating/user/**").hasAnyRole("USER", "ADMIN")
+                .requestMatchers("/rest/rating/admin/**").hasRole("ADMIN")
                 .requestMatchers("/swagger-ui/**","/swagger-ui.html","/v3/api-docs/**").permitAll()
                 .anyRequest() .authenticated()
 

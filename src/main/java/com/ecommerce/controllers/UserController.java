@@ -47,7 +47,7 @@ public class UserController {
 			@AuthenticationPrincipal Jwt jwt, Long id,
 			@RequestBody(required = true)  UserReq req) throws Exception{
 		
-		 Integer userId = jwt.getClaim("userID");
+		Integer userId = jwt.getClaim("userID");
 		UserDTO userDto = userS.update(req , userId);
 		
 		return ResponseEntity.status(HttpStatus.OK).body(userDto); 
