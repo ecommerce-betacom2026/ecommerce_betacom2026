@@ -2,9 +2,6 @@ package com.ecommerce.dtos.output;
 
 import java.math.BigDecimal;
 
-import com.ecommerce.models.Cart;
-import com.ecommerce.models.Product;
-
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;

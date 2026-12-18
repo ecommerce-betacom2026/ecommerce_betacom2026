@@ -1,10 +1,7 @@
 package com.ecommerce.dtos.output;
 
 import java.math.BigDecimal;
-import java.time.LocalDateTime;
 import java.util.List;
-
-import com.ecommerce.models.CartItem;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;

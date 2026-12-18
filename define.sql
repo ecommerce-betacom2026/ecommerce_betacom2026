@@ -57,6 +57,7 @@
         price numeric(38,2) not null,
         product_stock integer not null,
         description varchar(255),
+        image varchar(255),
         name varchar(255) not null,
         primary key (id)
     );

@@ -24,4 +24,5 @@ public class ProductDTO {
     private Integer productStock;
     private Integer categoryId;
     private String categoryName;
+    private String image;
 }

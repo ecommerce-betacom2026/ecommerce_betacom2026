@@ -24,7 +24,7 @@ import com.ecommerce.services.interfaces.IUserServices;
 import io.swagger.v3.oas.annotations.security.SecurityRequirements;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-
+import org.springframework.security.oauth2.jwt.Jwt;
 @Slf4j
 @RequiredArgsConstructor
 @RestController
@@ -44,12 +44,13 @@ public class UserController {
 
 	@PatchMapping("/user/update")
 	public ResponseEntity<UserDTO> update(
-			@AuthenticationPrincipal(expression = "claims['userID']") Long id,
+			@AuthenticationPrincipal Jwt jwt, Long id,
 			@RequestBody(required = true)  UserReq req) throws Exception{
 		
-		UserDTO userDto = userS.update(req , id.intValue());
+		 Integer userId = jwt.getClaim("userID");
+		UserDTO userDto = userS.update(req , userId);
 		
-		return ResponseEntity.status(HttpStatus.OK).body(userDto);
+		return ResponseEntity.status(HttpStatus.OK).body(userDto); 
 	}
 	
 	@DeleteMapping("/admin/delete/{id}")
@@ -68,7 +69,7 @@ public class UserController {
 	}
 	
 	@GetMapping("/user/findById")
-	public ResponseEntity<Object> findById (Integer userID) throws Exception {
+	public ResponseEntity<Object> findById (@RequestParam Integer userID) throws Exception {
 		
 		return ResponseEntity.ok(userS.findById(userID)); 
 	}

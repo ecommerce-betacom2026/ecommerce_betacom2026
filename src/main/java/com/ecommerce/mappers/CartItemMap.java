@@ -3,11 +3,8 @@ package com.ecommerce.mappers;
 import java.math.BigDecimal;
 import java.util.List;
 
-import com.ecommerce.dtos.input.CartItemReq;
 import com.ecommerce.dtos.output.CartItemDTO;
-import com.ecommerce.dtos.output.OrderItemDTO;
 import com.ecommerce.models.CartItem;
-import com.ecommerce.models.OrderItem;
 
 public class CartItemMap {
 	public static CartItemDTO buildCartItemDto(CartItem item) {
