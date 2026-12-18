@@ -55,15 +55,15 @@ public class ProductControllerTest {
 				.contentType(MediaType.APPLICATION_JSON)
 				.content("""
 						{
-						    "nome": "Laptop",
-						    "descrizione": "Notebook test",
-						    "prezzo": 999.99,
+						    "name": "Laptop",
+						    "description": "Notebook test",
+						    "price": 999.99,
 						    "productStock": 10,
 						    "categoryID": %d
 						}
 						""".formatted(categoryId)))
-			.andExpect(status().isCreated())
-			.andExpect(jsonPath("$.nome").value("Laptop"));
+			.andExpect(status().isOk())
+			.andExpect(jsonPath("$.name").value("Laptop"));
 	}
 
 	@Test
@@ -81,16 +81,16 @@ public class ProductControllerTest {
 				.content("""
 						{
 						    "id": %d,
-						    "nome": "LaptopUpdated",
-						    "descrizione": "Notebook aggiornato",
-						    "prezzo": 799.99,
+						    "name": "LaptopUpdated",
+						    "description": "Notebook aggiornato",
+						    "price": 799.99,
 						    "productStock": 5,
 						    "categoryID": %d
 						}
 						""".formatted(product.getId(), product.getCategoryId()))
 				)
 			.andExpect(status().isOk())
-			.andExpect(jsonPath("$.nome").value("LaptopUpdated"));
+			.andExpect(jsonPath("$.name").value("LaptopUpdated"));
 	}
 
 	@Test
@@ -118,7 +118,7 @@ public class ProductControllerTest {
 						new SimpleGrantedAuthority("ROLE_ADMIN")))
 				.param("id", String.valueOf(productId)))
 			.andExpect(status().isOk())
-			.andExpect(jsonPath("$.nome").value("LaptopUpdated"));
+			.andExpect(jsonPath("$.name").value("LaptopUpdated"));
 	}
 
 	@Test

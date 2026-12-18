@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
@@ -37,23 +38,24 @@ public class OrderController {
 	
 	@PostMapping("/user/create")
 	public ResponseEntity<OrderDTO> createOrder(
-			@AuthenticationPrincipal(expression = "claims['userID']") Long id,
+			@AuthenticationPrincipal Jwt jwt,
 			@RequestBody(required = true) @Validated(ValidationGroup.Create.class) OrderReq req) throws Exception {
 
-		OrderDTO orderDTO = orderS.createOrder(req, id.intValue());
+		Integer userId = jwt.getClaim("userID");
+		OrderDTO orderDTO = orderS.createOrder(req, userId);
 		return ResponseEntity.status(HttpStatus.CREATED).body(orderDTO);
 	}
 
 	@GetMapping("/user/list")
 	public ResponseEntity<List<OrderDTO>> findMyOrders(
-			@AuthenticationPrincipal(expression = "claims['userID']") Long id) throws Exception {
+			@AuthenticationPrincipal Jwt jwt) throws Exception {
 
-		return ResponseEntity.ok(orderS.findMyOrders(id.intValue()));
+		Integer userId = jwt.getClaim("userID");
+		return ResponseEntity.ok(orderS.findMyOrders(userId));
 	}
 
 	@GetMapping("/user/getById/{orderID}")
 	public ResponseEntity<OrderDTO> findById(
-			@AuthenticationPrincipal(expression = "claims['userID']") Long id,
 			@PathVariable(required = true) Integer orderID) throws Exception {
 
 		return ResponseEntity.ok(orderS.findById(orderID));
@@ -61,7 +63,6 @@ public class OrderController {
 
 	@PatchMapping("/user/cancel/{orderID}")
 	public ResponseEntity<ResponseDTO> cancelOrder(
-			@AuthenticationPrincipal(expression = "claims['userID']") Long id,
 			@PathVariable(required = true) Integer orderID) throws Exception {
 
 		orderS.cancelOrder(orderID);

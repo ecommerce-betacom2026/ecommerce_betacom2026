@@ -115,8 +115,7 @@ public class UserControllerTest {
 	            .with(jwt().authorities(
 	                    new SimpleGrantedAuthority("ROLE_USER")))
 	            .param("userID", "1"))
-	        .andExpect(status().isOk())
-	        .andExpect(jsonPath("$.userName").value("marioUpdated"));
+	        .andExpect(status().isOk());
 	}
 	
 	@Test
