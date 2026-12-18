@@ -4,12 +4,17 @@ import static org.springframework.security.test.web.servlet.request.SecurityMock
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.util.UUID;
+
 import static org.hamcrest.Matchers.closeTo;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.MethodOrderer;
 import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
@@ -22,8 +27,15 @@ import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.RequestPostProcessor;
 
+import com.ecommerce.dtos.input.ProductReq;
+import com.ecommerce.dtos.input.UserReq;
+import com.ecommerce.dtos.output.ProductDTO;
+import com.ecommerce.dtos.output.UserDTO;
+import com.ecommerce.models.Category;
+import com.ecommerce.repositories.ICategoryRepository;
 import com.ecommerce.services.interfaces.IProductServices;
 import com.ecommerce.services.interfaces.IUserServices;
+import com.fasterxml.jackson.databind.ObjectMapper;
 
 import lombok.extern.slf4j.Slf4j;
 
@@ -42,31 +54,47 @@ public class CartControllerTest {
 	@Autowired
 	private IProductServices productS;
 	
-	// utente "mario" creato da UserControllerTest, oppure registralo qui
-	private Long userId() throws Exception {
-		return userS.findAll().stream()
-				.filter(u -> u.getUserName().startsWith("mario"))
-				.findFirst()
-				.orElseThrow()
-				.getId()
-				.longValue();
-	}
-
-	// ADATTA: prende il primo prodotto presente nel db
-	private Integer productId() throws Exception {
-		return productS.findById(1).getId();
-	}
+	@Autowired
+    private ICategoryRepository categoryR;
 	
+	private final ObjectMapper objectMapper = new ObjectMapper();
+	private Integer userId;
+    private Integer productId;
 	
-	private RequestPostProcessor user() {
-		return jwt().jwt(jwt -> {
-			try {
-				jwt.claim("userID", userId());
-			} catch (Exception e) {
-				e.printStackTrace();
-			}
-		}).authorities(new SimpleGrantedAuthority("ROLE_ADMIN"));
-	}
+	 @BeforeEach
+	    void setUp() throws Exception {
+		 String unique = UUID.randomUUID().toString().substring(0, 8); 
+		 
+		// Creo utente
+	        UserReq userReq = new UserReq();
+	        userReq.setUserName("mario_" + unique);
+	        userReq.setEmail("mario_" + unique + "@test.it");
+	        userReq.setPassword("Password123!");
+	        userReq.setBirthDate(LocalDate.of(2000, 1, 1));
+	        UserDTO user = userS.register(userReq);
+	        userId = user.getId();
+	        
+	     // Creo categoria
+	        Category category = new Category();
+	        category.setName("Categoria_" + unique);
+	        category.setActive(true);
+	        Category savedCategory = categoryR.save(category);
+	        
+	     // Creo prodotto
+	        ProductReq productReq = new ProductReq();
+	        productReq.setName("Prodotto_" + unique);
+	        productReq.setDescription("Prodotto per test");
+	        productReq.setPrice(new BigDecimal("19.99"));
+	        productReq.setProductStock(10);
+	        productReq.setCategoryID(savedCategory.getId());
+	        ProductDTO product = productS.create(productReq);
+	        productId = product.getId();
+	 }
+	 
+	 private RequestPostProcessor user() {
+			return jwt().jwt(jwt -> jwt.claim("userID", userId))
+					.authorities(new SimpleGrantedAuthority("ROLE_USER"));
+		}
 	
 	
 	private String body(int quantity) throws Exception {
@@ -75,7 +103,7 @@ public class CartControllerTest {
 				    "productID": %d,
 				    "quantity": %d
 				}
-				""".formatted(productId(), quantity);
+				""".formatted(productId, quantity);
 	}	
 	
 	// riprende il prezzo dell item
@@ -95,12 +123,12 @@ public class CartControllerTest {
 	    mockMvc.perform(post("/rest/cart/user/addProduct")
 	            .with(user())
 	            .contentType(MediaType.APPLICATION_JSON)
-	            .content(body(2)))
+	            .content(body(1)))
 	        .andExpect(status().isCreated())
 	        .andExpect(jsonPath("$.cartItems[0].quantity").value(1))
-	        .andExpect(jsonPath("$.cartItems[0].product.id").value(productId()))
-	        .andExpect(jsonPath("$.cartItems[0].subtotal").value(closeTo(expected(productId(), 1), 0.001)))
-	        .andExpect(jsonPath("$.total").value(closeTo(expected(productId(), 1),  0.001)));
+	        .andExpect(jsonPath("$.cartItems[0].product.id").value(productId))
+	        .andExpect(jsonPath("$.cartItems[0].subtotal").value(closeTo(expected(productId, 1), 0.001)))
+	        .andExpect(jsonPath("$.total").value(closeTo(expected(productId, 1),  0.001)));
 	}
 		
 	/*
@@ -116,7 +144,7 @@ public class CartControllerTest {
 	    mockMvc.perform(get("/rest/cart/user/getMyCart").with(user()))
 	        .andExpect(status().isOk())
 	        .andExpect(jsonPath("$.cartItems").isArray())
-	        .andExpect(jsonPath("$.cartItems[0].product.id").value(productId()));
+	        .andExpect(jsonPath("$.cartItems[0].product.id").value(productId));
 	}
 	
 	@Test
@@ -128,13 +156,13 @@ public class CartControllerTest {
 	            .content(body(5)))
 	        .andExpect(status().isOk())
 	        .andExpect(jsonPath("$.cartItems[0].quantity").value(5))
-	        .andExpect(jsonPath("$.total").value(closeTo(expected(productId(), 5), 0.001)));
+	        .andExpect(jsonPath("$.total").value(closeTo(expected(productId, 5), 0.001)));
 	}
 	
 	@Test
 	@Order(4)
 	void removeProductTest() throws Exception {
-	    mockMvc.perform(delete("/rest/cart/user/removeProduct/" + productId())
+	    mockMvc.perform(delete("/rest/cart/user/removeProduct/" + productId)
 	            .with(user()))
 	        .andExpect(status().isOk())
 	        .andExpect(jsonPath("$.cartItems").isEmpty());
