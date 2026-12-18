@@ -56,10 +56,10 @@ public class RatingServiceImpl implements IRatingServices {
 	
 	@Transactional
     @Override
-    public RatingDTO update(RatingReq req, Integer userID) throws Exception {
+    public RatingDTO update(Integer id, RatingReq req, Integer userID) throws Exception {
         log.debug("update {}", req);
 
-        Rating rat = ratR.findById(req.getProductID())
+        Rating rat = ratR.findById(id) //id dela recensione
                 .orElseThrow(() -> new EcommerceException("rating not found"));
         
         User us = usR.findById(userID)
