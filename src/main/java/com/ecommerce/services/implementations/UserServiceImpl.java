@@ -73,7 +73,7 @@ public class UserServiceImpl implements IUserServices{
 		user.setUserName(req.getUserName());
 		user.setEmail(req.getEmail());
 		user.setBirthDate(req.getBirthDate());
-		
+		user.setPassword(encoder.encode(req.getPassword()));		
 		
 		User updatedUser = userR.save(user);
 		

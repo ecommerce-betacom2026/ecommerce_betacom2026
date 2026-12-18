@@ -150,6 +150,7 @@ public class CartServiceImpl implements ICartServices{
 	}
 
 	@Override
+	@Transactional
 	public CartDTO getMyCart(Integer userID) throws Exception {
 		Cart cart = cartR.findByUserId(userID);
 		return CartMap.buildCartDto(cart);
