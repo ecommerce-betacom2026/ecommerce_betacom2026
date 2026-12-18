@@ -62,7 +62,7 @@ public class ProductControllerTest {
 						    "categoryID": %d
 						}
 						""".formatted(categoryId)))
-			.andExpect(status().isOk())
+			.andExpect(status().isCreated())
 			.andExpect(jsonPath("$.nome").value("Laptop"));
 	}
 
