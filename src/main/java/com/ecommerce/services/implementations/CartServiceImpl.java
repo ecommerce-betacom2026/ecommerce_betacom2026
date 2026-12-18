@@ -31,6 +31,7 @@ public class CartServiceImpl implements ICartServices{
 	private final IUserRepository userR;
 	private final IProductRepository productR;
 	
+	
 
 	@Override
 	@Transactional
@@ -150,8 +151,8 @@ public class CartServiceImpl implements ICartServices{
 
 	@Override
 	public CartDTO getMyCart(Integer userID) throws Exception {
-		// TODO Auto-generated method stub
-		return null;
+		Cart cart = cartR.findByUserId(userID);
+		return CartMap.buildCartDto(cart);
 	}
 
 }

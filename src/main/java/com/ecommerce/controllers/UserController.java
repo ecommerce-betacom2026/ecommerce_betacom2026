@@ -44,7 +44,7 @@ public class UserController {
 
 	@PatchMapping("/user/update")
 	public ResponseEntity<UserDTO> update(
-			@AuthenticationPrincipal Jwt jwt, Long id,
+			@AuthenticationPrincipal Jwt jwt,
 			@RequestBody(required = true)  UserReq req) throws Exception{
 		
 		Integer userId = jwt.getClaim("userID");
