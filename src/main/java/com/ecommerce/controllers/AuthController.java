@@ -83,7 +83,7 @@ public class AuthController {
 	                .httpOnly(true)
 	                .secure(cookieSecure)
 	                .sameSite("Lax")
-	                .path("/rest/utente/public")
+	                .path("/rest/user/public")
 	                .maxAge(maxAge)
 	                .build();
 	    }

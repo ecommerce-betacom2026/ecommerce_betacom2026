@@ -61,6 +61,11 @@ public class AuthImpl implements IAuthServices{
         User u = userR
                 .findByUserName(userName)
                 .orElseThrow(() -> new EcommerceException("user_ntfnd"));
+        
+        // Controllo se l'utente è attivo
+		if (!Boolean.TRUE.equals(u.getActive())) {
+		    throw new EcommerceException("user_disabled");
+		}
 
         // Generazione del nuovo access token
         String token = jwtService.generateToken(u);
